@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Silverado · Auto Service Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#02060b;--panel:#08111b;--panel2:#0c1723;--glass:rgba(255,255,255,.07);--stroke:rgba(255,255,255,.12);--cyan:#00eaff;--blue:#35a9ff;--green:#00ff88;--gold:#c8a44b;--amber:#ffcc33;--red:#ff3355;--text:#e8f6ff;--muted:#8fc7da;--dim:#5f8794;--mono:'Fira Code',Consolas,monospace;--head:'Barlow',Arial,sans-serif;--glow:0 0 22px rgba(0,234,255,.36)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,rgba(0,234,255,.18),transparent 34rem),radial-gradient(circle at 92% 8%,rgba(0,255,136,.10),transparent 30rem),linear-gradient(135deg,#02060b,#06101a 58%,#000);color:var(--text);font-family:var(--head)}button,input,select,textarea{font:inherit}.shell{max-width:1560px;margin:0 auto}.hero{padding:38px 40px 26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:24px;align-items:stretch}.hero-card,.panel{background:linear-gradient(180deg,rgba(12,23,35,.86),rgba(5,10,16,.90));border:1px solid var(--stroke);border-radius:24px;box-shadow:0 24px 50px rgba(0,0,0,.38);backdrop-filter:blur(12px)}.hero-card{padding:28px}.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}h1{margin:0;color:var(--cyan);font-size:clamp(40px,6vw,76px);line-height:.9;text-shadow:var(--glow)}.hero p{color:var(--muted);font-size:18px;line-height:1.45;margin:18px 0 0}.gm-card{padding:24px}.gm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chip{background:rgba(0,234,255,.06);border:1px solid rgba(0,234,255,.22);border-radius:16px;padding:14px}.chip .k{font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}.chip .v{margin-top:7px;font-weight:800;font-size:22px}.main{padding:0 40px 44px;display:grid;gap:26px}.panel{padding:24px}.panel h2{margin:0 0 18px;font-size:26px}.cockpit{display:grid;grid-template-columns:330px minmax(430px,1fr) 330px;gap:28px;align-items:center;background:radial-gradient(circle at 50% 0,rgba(53,169,255,.13),transparent 50%),rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:28px}.analog{--value:0deg;--angle:-135deg;position:relative;width:300px;height:300px;margin:auto;border-radius:50%;background:radial-gradient(circle at center,#040a10 0 54%,#081622 55% 70%,#0b1722 71% 100%);border:1px solid rgba(53,169,255,.16);box-shadow:inset 0 0 22px rgba(0,0,0,.9),0 0 26px rgba(53,169,255,.13)}.analog:before{content:'';position:absolute;inset:18px;border-radius:50%;background:conic-gradient(from 215deg,var(--blue) 0deg,var(--blue) var(--value),rgba(255,255,255,.08) var(--value),rgba(255,255,255,.08) 270deg,transparent 270deg);mask:radial-gradient(circle,transparent 0 70%,#000 71%)}.needle{position:absolute;left:50%;top:50%;width:4px;height:112px;background:linear-gradient(to top,var(--cyan),transparent);transform-origin:bottom center;transform:translate(-50%,-100%) rotate(var(--angle));filter:drop-shadow(0 0 9px rgba(0,234,255,.7))}.analog-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.analog-value{font-family:var(--mono);font-size:48px;font-weight:700;color:var(--blue);text-shadow:0 0 15px rgba(53,169,255,.55)}.analog-unit{font-family:var(--mono);letter-spacing:.22em;color:var(--muted);font-size:13px;margin-top:6px}.tick span{position:absolute;color:rgba(232,246,255,.76);font-family:var(--mono);font-size:13px}.t0{left:60px;bottom:76px}.t1{left:92px;top:76px}.t2{left:145px;top:50px}.t3{right:92px;top:76px}.t4{right:58px;bottom:76px}.center-stack{border-left:1px solid rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.07);padding:0 28px}.center-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:16px}.center-title{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.pill{border:1px solid rgba(0,255,136,.42);color:var(--green);background:rgba(0,255,136,.08);border-radius:999px;padding:8px 13px;font-family:var(--mono);font-size:12px}.cyl-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:12px 70px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:18px}.cyl{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);border-radius:11px;padding:10px 12px;color:var(--muted);font-family:var(--mono);font-size:12px}.cyl:before{content:'';width:21px;height:21px;border-radius:50%;background:#1b2834;box-shadow:inset 0 0 5px rgba(0,0,0,.9)}.cyl.on{border-color:rgba(0,255,136,.55);color:var(--green);box-shadow:0 0 12px rgba(0,255,136,.20)}.cyl.on:before{background:var(--green);box-shadow:0 0 15px rgba(0,255,136,.80)}.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.mini{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px}.mini .k{font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}.mini .v{margin-top:7px;color:var(--green);font-family:var(--mono);font-size:20px;font-weight:600}.controls{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:14px;margin-top:22px}.label{display:grid;gap:8px;color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.07em}.input,.select,.textarea{width:100%;border:1px solid rgba(0,234,255,.32);border-radius:14px;background:rgba(0,0,0,.34);color:var(--text);padding:12px 13px;outline:none}.input:focus,.select:focus,.textarea:focus{border-color:var(--cyan);box-shadow:var(--glow)}.button-row{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid rgba(0,234,255,.55);color:var(--cyan);background:rgba(255,255,255,.055);border-radius:999px;padding:11px 15px;font-family:var(--mono);font-size:12px;transition:.2s;white-space:nowrap}.btn:hover,.btn.active{background:var(--cyan);color:#001014;box-shadow:var(--glow)}.btn.gold{border-color:rgba(200,164,75,.62);color:var(--gold)}.btn.gold:hover{background:var(--gold);color:#090806}.btn.big{font-size:14px;padding:14px 22px;font-weight:700}.results{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:16px;margin-top:22px}.result{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:18px;min-height:124px}.result .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.result .v{font-size:34px;font-weight:800;margin-top:11px}.result .n{font-size:13px;color:var(--dim);margin-top:8px}.advanced{display:grid;grid-template-columns:repeat(6,minmax(145px,1fr));gap:14px;margin-top:18px}.note{margin-top:18px;border:1px solid rgba(255,204,51,.23);background:rgba(255,204,51,.06);border-radius:18px;padding:16px;color:var(--muted);line-height:1.45}.note strong{color:var(--text)}.oil-grid{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr);gap:22px}.form-grid{display:grid;gap:14px}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px}.textarea{min-height:86px;resize:vertical}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:820px}th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left}td .input{padding:9px 10px;border-radius:10px}td .textarea{min-height:48px;padding:9px 10px;border-radius:10px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 46px}.hidden{display:none}@media(max-width:1280px){.cockpit{grid-template-columns:1fr}.center-stack{border-left:0;border-right:0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);padding:22px 0}.controls,.advanced,.results,.summary-cards,.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:950px){.hero,.oil-grid{grid-template-columns:1fr}.main{padding:0 20px 38px}.hero{padding:28px 20px}.gm-grid{grid-template-columns:1fr}}@media(max-width:650px){.controls,.advanced,.results,.mini-grid,.metric-grid,.two-col{grid-template-columns:1fr}.analog{width:245px;height:245px}.cyl-grid{grid-template-columns:1fr;gap:10px}}
+
+/* Window sticker integration */
+.sticker-grid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:14px}.sticker-card{background:linear-gradient(180deg,rgba(0,234,255,.08),rgba(255,255,255,.035));border:1px solid rgba(0,234,255,.20);border-radius:18px;padding:18px;min-height:116px}.sticker-card .k{font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}.sticker-card .v{font-size:30px;font-weight:800;margin-top:8px}.sticker-card .n{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.35}.sticker-card.gold{border-color:rgba(200,164,75,.45);background:linear-gradient(180deg,rgba(200,164,75,.13),rgba(255,255,255,.035))}.sticker-split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.spec-list{display:grid;gap:10px}.spec-row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(255,255,255,.07);padding:10px 0}.spec-row span:first-child{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.spec-row span:last-child{text-align:right;font-weight:700}.option-pill{display:inline-block;border:1px solid rgba(0,234,255,.20);background:rgba(0,234,255,.06);border-radius:999px;padding:8px 11px;margin:4px 4px 0 0;color:var(--text);font-size:13px}.private-note{font-size:12px;color:var(--dim);line-height:1.45;margin-top:10px}@media(max-width:1280px){.sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sticker-split{grid-template-columns:1fr}}@media(max-width:650px){.sticker-grid{grid-template-columns:1fr}.spec-row{display:grid}.spec-row span:last-child{text-align:left}}
+
+/* Fuel management verification */
+.fuel-proof-grid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:14px}.proof-card{background:linear-gradient(180deg,rgba(0,255,136,.08),rgba(255,255,255,.035));border:1px solid rgba(0,255,136,.25);border-radius:18px;padding:18px;min-height:126px}.proof-card.warn{border-color:rgba(255,204,51,.35);background:linear-gradient(180deg,rgba(255,204,51,.10),rgba(255,255,255,.035))}.proof-card .k{font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}.proof-card .v{font-size:28px;font-weight:800;margin-top:8px;color:var(--green)}.proof-card.warn .v{color:var(--gold)}.proof-card .n{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.35}.rpo-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rpo{font-family:var(--mono);border:1px solid rgba(0,234,255,.30);background:rgba(0,234,255,.07);color:var(--cyan);border-radius:10px;padding:9px 11px;font-size:12px}.logic-table{margin-top:18px;overflow-x:auto}.logic-table table{min-width:760px}.logic-on{color:var(--green);font-weight:800}.logic-off{color:var(--red);font-weight:800}@media(max-width:1280px){.fuel-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.fuel-proof-grid{grid-template-columns:1fr}}
+
+/* Modern RPM / MPH gauge system */
+.cockpit{background:linear-gradient(135deg,rgba(3,12,20,.92),rgba(2,7,12,.96));border:1px solid rgba(53,169,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 50px rgba(0,0,0,.35);}
+.analog{--value:0deg;--angle:-135deg;width:320px;height:248px;border-radius:30px;background:linear-gradient(180deg,rgba(16,32,46,.92),rgba(2,8,14,.98));border:1px solid rgba(53,169,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.045),inset 0 -34px 70px rgba(0,0,0,.55),0 22px 60px rgba(0,0,0,.42),0 0 36px rgba(53,169,255,.08);overflow:hidden;}
+.analog:before{content:'';position:absolute;inset:28px 30px 34px;border-radius:50%;background:conic-gradient(from 225deg,var(--blue) 0deg,var(--cyan) var(--value),rgba(255,255,255,.085) var(--value),rgba(255,255,255,.085) 270deg,transparent 270deg);mask:radial-gradient(circle,transparent 0 62%,#000 63% 74%,transparent 75%);filter:drop-shadow(0 0 16px rgba(0,234,255,.28));}
+.analog:after{content:'';position:absolute;left:50%;top:58%;width:178px;height:178px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 44%,rgba(53,169,255,.12),rgba(0,0,0,.18) 46%,rgba(0,0,0,.42) 68%,transparent 72%);border:1px solid rgba(255,255,255,.035);}
+.needle{left:50%;top:58%;width:3px;height:82px;border-radius:999px;background:linear-gradient(to top,var(--cyan),rgba(53,169,255,.18));transform-origin:bottom center;transform:translate(-50%,-100%) rotate(var(--angle));filter:drop-shadow(0 0 10px rgba(0,234,255,.72));z-index:4;}
+.needle:after{content:'';position:absolute;left:50%;bottom:-7px;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:var(--cyan);box-shadow:0 0 16px rgba(0,234,255,.86);}
+.analog-center{z-index:5;align-items:center;justify-content:center;padding-top:32px;}
+.analog-value{font-size:46px;letter-spacing:-.05em;color:#57bdff;text-shadow:0 0 18px rgba(53,169,255,.72),0 0 34px rgba(0,234,255,.18);}
+.analog-unit{font-size:12px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:6px;}
+.tick span{z-index:6;font-size:12px;color:rgba(232,246,255,.62);letter-spacing:.04em;text-shadow:0 0 10px rgba(0,0,0,.8);}
+.t0{left:47px;bottom:42px}.t1{left:72px;top:94px}.t2{left:50%;top:52px;transform:translateX(-50%)}.t3{right:72px;top:94px}.t4{right:47px;bottom:42px}
+.analog .tick:after{content:'LIVE ESTIMATE';position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(143,199,218,.55);white-space:nowrap;}
+#rpmGauge .tick:after{content:'RPM TELEMETRY'}
+#mphGauge .tick:after{content:'SPEED TELEMETRY'}
+#rpmGauge .analog-unit:after{content:' x 1000';color:rgba(143,199,218,.55);letter-spacing:.08em;margin-left:5px;}
+#mphGauge .analog-value,#rpmGauge .analog-value{font-variant-numeric:tabular-nums;}
+@media(max-width:650px){.analog{width:100%;max-width:330px;height:232px}.analog-value{font-size:40px}.needle{height:74px}}
+
+
+/* Digital-only RPM / MPH readouts: no analog arc, no needle */
+.cockpit{grid-template-columns:360px minmax(430px,1fr) 360px;align-items:stretch;}
+.analog{width:100%;max-width:360px;height:220px;border-radius:28px;background:linear-gradient(180deg,rgba(7,16,25,.95),rgba(1,5,9,.98));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -24px 60px rgba(0,0,0,.70),0 24px 70px rgba(0,0,0,.42);display:grid;place-items:center;overflow:hidden;}
+.analog:before{content:'RPM';position:absolute;top:18px;left:22px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:rgba(143,199,218,.68);z-index:6;}
+#mphGauge:before{content:'MPH';}
+.analog:after{content:'DIGITAL';position:absolute;right:20px;bottom:16px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(143,199,218,.48);z-index:6;}
+.needle,.tick{display:none!important;}
+.analog-center{position:relative;z-index:7;padding:0;display:grid;place-items:center;text-align:left;}
+.analog-center>div{display:grid;justify-items:center;gap:4px;}
+.analog-value{font-family:var(--mono);font-size:64px;line-height:1;font-weight:700;letter-spacing:-.08em;font-variant-numeric:tabular-nums;color:transparent!important;background-clip:text!important;-webkit-background-clip:text!important;text-shadow:none!important;filter:drop-shadow(0 0 18px rgba(255,255,255,.08));}
+#rpmGauge .analog-value{background:linear-gradient(90deg,#ff2040 0%,#ff5b2e 45%,#ffc0aa 100%);filter:drop-shadow(0 0 20px rgba(255,51,85,.42));}
+#mphGauge .analog-value{background:linear-gradient(90deg,#00ff88 0%,#75ff4d 48%,#d6ff9e 100%);filter:drop-shadow(0 0 20px rgba(0,255,136,.38));}
+.analog-unit{font-family:var(--mono);font-size:12px;letter-spacing:.26em;color:rgba(143,199,218,.70);text-transform:uppercase;margin:0;}
+#rpmGauge .analog-unit:after{content:' RAW';color:rgba(143,199,218,.42);letter-spacing:.10em;margin-left:5px;}
+#mphGauge .analog-unit:after{content:' ROAD SPEED';color:rgba(143,199,218,.42);letter-spacing:.10em;margin-left:5px;}
+.analog-center>div:after{content:'';display:block;width:230px;height:7px;border-radius:999px;margin-top:12px;opacity:.95;}
+#rpmGauge .analog-center>div:after{background:linear-gradient(90deg,#5c0a16,#ff2040,#ff8a3d);box-shadow:0 0 18px rgba(255,51,85,.35);}
+#mphGauge .analog-center>div:after{background:linear-gradient(90deg,#064d2c,#00ff88,#aaff55);box-shadow:0 0 18px rgba(0,255,136,.30);}
+#rpmGauge{border-color:rgba(255,51,85,.24);background:radial-gradient(circle at 50% 12%,rgba(255,51,85,.14),transparent 48%),linear-gradient(180deg,rgba(9,13,18,.96),rgba(1,5,9,.99));}
+#mphGauge{border-color:rgba(0,255,136,.24);background:radial-gradient(circle at 50% 12%,rgba(0,255,136,.13),transparent 48%),linear-gradient(180deg,rgba(7,16,17,.96),rgba(1,5,9,.99));}
+@media(max-width:1280px){.cockpit{grid-template-columns:1fr}.analog{max-width:100%;height:200px}.center-stack{order:2}#rpmGauge{order:1}#mphGauge{order:3}}
+@media(max-width:650px){.analog{height:180px}.analog-value{font-size:48px}.analog-center>div:after{width:180px}.analog:before{top:14px;left:16px}.analog:after{right:16px;bottom:12px}}
+
+
+/* Boost 40 MPH arm status */
+#resBoost{font-size:26px;letter-spacing:-.03em}.boost-pending{color:var(--amber)!important}.boost-armed{color:var(--green)!important}.boost-off{color:var(--muted)!important}
+
+/* Editable field icon treatment */
+.label.editable,.label.date-field{position:relative}.edit-cell{display:grid;grid-template-columns:auto minmax(140px,1fr);align-items:start;gap:8px}.edit-icon,.calendar-icon{font-family:var(--mono);color:var(--gold);line-height:1.9;font-size:14px}.calendar-icon{color:var(--cyan)}
+
+/* Oil board widget cards */
+.oil-board .oil-grid{grid-template-columns:minmax(320px,.78fr) minmax(520px,1.22fr);align-items:center}.oil-board .oil-metrics{grid-template-columns:repeat(4,minmax(185px,235px));justify-content:center;align-items:stretch;margin:0 auto;max-width:1040px}.oil-card{position:relative;overflow:hidden;background:rgba(255,255,255,.045);border-width:1px;transition:.2s}.oil-card:before{content:'';position:absolute;inset:0;opacity:.12;pointer-events:none}.oil-card .color-widget{display:flex;gap:6px;margin-top:16px}.oil-card .color-widget i{display:block;height:7px;flex:1;border-radius:999px;background:rgba(255,255,255,.18)}.oil-next{border-color:rgba(53,169,255,.36)}.oil-next:before{background:radial-gradient(circle at top right,var(--blue),transparent 58%)}.oil-next .color-widget i{background:linear-gradient(90deg,#0a4f86,#35a9ff)}.oil-next.warn{border-color:rgba(255,204,51,.72);box-shadow:0 0 26px rgba(255,204,51,.20);background:rgba(255,204,51,.075)}.oil-next.warn .v{color:var(--amber)}.oil-next.warn .color-widget i{background:linear-gradient(90deg,#7a4a00,#ffcc33)}.oil-remaining{border-color:rgba(0,255,136,.36)}.oil-remaining:before{background:radial-gradient(circle at top right,var(--green),transparent 58%)}.oil-remaining .color-widget i{background:linear-gradient(90deg,#086d40,#00ff88)}.oil-remaining.danger{border-color:rgba(255,51,85,.80);box-shadow:0 0 28px rgba(255,51,85,.24);background:rgba(255,51,85,.075)}.oil-remaining.danger .v{color:var(--red)}.oil-remaining.danger .color-widget i{background:linear-gradient(90deg,#71101e,#ff3355)}.oil-used{border-color:rgba(168,111,255,.38)}.oil-used:before{background:radial-gradient(circle at top right,#a86fff,transparent 58%)}.oil-used .color-widget i{background:linear-gradient(90deg,#3a1a76,#a86fff)}.oil-interval{border-color:rgba(0,234,255,.36)}.oil-interval:before{background:radial-gradient(circle at top right,var(--cyan),transparent 58%)}.oil-interval .color-widget i{background:linear-gradient(90deg,#005463,#00eaff)}.date-field,.calendar-icon,input[type="date"]{cursor:pointer}@media(max-width:1280px){.oil-board .oil-grid{grid-template-columns:1fr}.oil-board .oil-metrics{grid-template-columns:repeat(2,minmax(210px,1fr));max-width:720px}}@media(max-width:650px){.oil-board .oil-metrics{grid-template-columns:1fr}}
+
+.section-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.save-controls{align-items:center}.save-status{font-family:var(--mono);font-size:11px;color:var(--muted);padding:11px 0}.file-label{display:inline-flex;align-items:center;cursor:pointer}.file-label input{display:none}
+/* Bigger oil cards: 2 per row */
+.oil-board .oil-grid{grid-template-columns:1fr;gap:28px}.oil-board .form-grid{max-width:920px;margin:0 auto;width:100%}.oil-board .oil-metrics{grid-template-columns:repeat(2,minmax(300px,420px));max-width:900px;gap:24px}.oil-board .oil-card{min-height:172px;padding:24px}.oil-board .oil-card .v{font-size:42px}.oil-board .oil-card .color-widget{margin-top:20px}.oil-board .oil-card .color-widget i{height:9px}
+
+.dynamic-oil-bar{height:10px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 0 9px rgba(0,0,0,.55)}.dynamic-oil-bar span{display:block;height:100%;width:0%;border-radius:999px;background:var(--green);box-shadow:0 0 15px rgba(0,255,136,.35);transition:width .28s ease,background .28s ease,box-shadow .28s ease}.dynamic-oil-bar span.good{background:linear-gradient(90deg,#006b3b,var(--green));box-shadow:0 0 15px rgba(0,255,136,.38)}.dynamic-oil-bar span.warn{background:linear-gradient(90deg,#8a5a00,var(--amber));box-shadow:0 0 15px rgba(255,204,51,.34)}.dynamic-oil-bar span.danger{background:linear-gradient(90deg,#72101f,var(--red));box-shadow:0 0 15px rgba(255,51,85,.36)}
+/* Oil doughnut widgets */
+.oil-donut-card{min-height:260px;padding:22px;display:grid;align-items:center}.donut-layout{width:100%;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center}.oil-donut{--donut-deg:0deg;--donut-color:var(--green);position:relative;width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--donut-color) var(--donut-deg),rgba(255,255,255,.12) 0deg);box-shadow:0 0 26px color-mix(in srgb,var(--donut-color) 42%,transparent),inset 0 0 18px rgba(0,0,0,.72)}.oil-donut:before{content:'';position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.08),transparent 42%),linear-gradient(180deg,#07111b,#03070c);box-shadow:inset 0 0 26px rgba(0,0,0,.86)}.donut-core{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px}.donut-value{position:relative;font-size:35px;font-weight:800;line-height:.95;color:var(--text);letter-spacing:.02em}.donut-label{position:relative;margin-top:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.donut-copy .k{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.donut-copy .n{margin-top:12px;color:var(--dim);line-height:1.35}.oil-donut-card.warn .donut-value{color:var(--amber);text-shadow:0 0 14px rgba(255,204,51,.32)}.oil-donut-card.danger .donut-value{color:var(--red);text-shadow:0 0 14px rgba(255,51,85,.32)}.oil-donut-card.good .donut-value{color:var(--green);text-shadow:0 0 14px rgba(0,255,136,.28)}@media(max-width:720px){.donut-layout{grid-template-columns:1fr;justify-items:center;text-align:center}.oil-donut{width:170px;height:170px}}
+/* Maintenance planner cards */
+.planner-grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:18px}.planner-card{position:relative;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;min-height:170px}.planner-card:before{content:'';position:absolute;inset:0;opacity:.12;pointer-events:none}.planner-card .k{font-family:var(--mono);font-size:12px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}.planner-card .v{font-size:30px;font-weight:800;margin-top:10px}.planner-card .n{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.4}.planner-card .bar{height:8px;border-radius:999px;margin-top:16px;background:rgba(255,255,255,.12);overflow:hidden}.planner-card .bar span{display:block;height:100%;width:72%;border-radius:999px}.planner-tire{border-color:rgba(0,234,255,.34)}.planner-tire:before{background:radial-gradient(circle at top right,var(--cyan),transparent 58%)}.planner-tire .bar span{background:linear-gradient(90deg,#005463,#00eaff)}.planner-filter{border-color:rgba(0,255,136,.34)}.planner-filter:before{background:radial-gradient(circle at top right,var(--green),transparent 58%)}.planner-filter .bar span{background:linear-gradient(90deg,#086d40,#00ff88)}.planner-tires{border-color:rgba(255,204,51,.38)}.planner-tires:before{background:radial-gradient(circle at top right,var(--amber),transparent 58%)}.planner-tires .bar span{background:linear-gradient(90deg,#7a4a00,#ffcc33)}.planner-brakes{border-color:rgba(255,51,85,.40)}.planner-brakes:before{background:radial-gradient(circle at top right,var(--red),transparent 58%)}.planner-brakes .bar span{background:linear-gradient(90deg,#71101e,#ff3355)}.planner-meta{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--muted);margin-top:9px}.planner-card.warn{box-shadow:0 0 28px rgba(255,204,51,.16);border-color:rgba(255,204,51,.64)}.planner-card.danger{box-shadow:0 0 32px rgba(255,51,85,.18);border-color:rgba(255,51,85,.68)}.planner-card.good{box-shadow:0 0 26px rgba(0,255,136,.10)}.planner-card .bar span{transition:width .25s ease}.planner-card.danger .bar span{background:linear-gradient(90deg,#741321,#ff3355)!important}.planner-card.warn .bar span{background:linear-gradient(90deg,#7a4a00,#ffcc33)!important}@media(max-width:850px){.oil-board .oil-metrics,.planner-grid{grid-template-columns:1fr}.oil-board .oil-card .v{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <section class="hero-card">
+      <div class="eyebrow">2025 Silverado 1500 · Public Calculator</div>
+      <h1>Silverado Control Center</h1>
+      <p>GitHub-safe Silverado dashboard. Public version keeps calculator assumptions but removes private vehicle, owner, dealer, and exact service-history identifiers.</p>
+    </section>
+    <aside class="gm-card hero-card">
+      <div class="eyebrow">Calculator Assumptions</div>
+      <div class="gm-grid">
+        <div class="chip"><div class="k">Vehicle</div><div class="v">Crew LTZ 2WD</div></div>
+        <div class="chip"><div class="k">EPA MPG</div><div class="v">18 / 16 / 21</div></div>
+        <div class="chip"><div class="k">Rear Axle</div><div class="v">3.23 Ratio</div></div>
+      </div>
+    </aside>
+  </header>
+
+  <main class="main">
+    <section class="panel oil-board">
+      <div class="section-top">
+        <h2>Oil Change Board</h2>
+        <div class="button-row save-controls">
+          <button class="btn gold" id="saveData" type="button">Save</button>
+          <button class="btn" id="exportData" type="button">Export Backup</button>
+          <label class="btn file-label" for="importData">Import Backup<input id="importData" type="file" accept="application/json,.json" /></label>
+          <span class="save-status" id="saveStatus">Not saved yet</span>
+        </div>
+      </div>
+      <div class="oil-grid">
+        <div class="form-grid">
+          <label class="label editable">✎ Vehicle / Model <input class="input oil" data-field="model" type="text" /></label>
+          <div class="two-col">
+            <label class="label editable">✎ Actual Mileage <input class="input oil" data-field="currentMileage" type="number" min="0" step="1" /></label>
+            <label class="label date-field">📅 Actual Date <input class="input oil" data-field="actualDate" type="date" /></label>
+          </div>
+          <div class="two-col">
+            <label class="label editable">✎ Last Oil Mileage <input class="input oil" data-field="lastMileage" type="number" min="0" step="1" /></label>
+            <label class="label date-field">📅 Last Oil Date <input class="input oil" data-field="lastDate" type="date" /></label>
+          </div>
+          <label class="label editable">✎ Oil Notes <textarea class="textarea oil" data-field="notes"></textarea></label>
+        </div>
+        <div>
+          <div class="metric-grid oil-metrics">
+            <div class="result oil-card oil-donut-card oil-next" id="oilNextCard">
+              <div class="donut-layout">
+                <div class="oil-donut" id="oilNextDonut"><div class="donut-core"><div class="donut-value" id="oilNext">--</div><div class="donut-label">Next Oil Due</div></div></div>
+                <div class="donut-copy"><div class="k">Next Oil Due</div><div class="n" id="oilNextNote">Hard rule: last + 5,000</div><div class="planner-meta" id="oilNextLevel">Interval status: --</div></div>
+              </div>
+            </div>
+            <div class="result oil-card oil-donut-card oil-remaining" id="oilRemainCard">
+              <div class="donut-layout">
+                <div class="oil-donut" id="oilRemainDonut"><div class="donut-core"><div class="donut-value" id="oilRemain">--</div><div class="donut-label">Miles Remaining</div></div></div>
+                <div class="donut-copy"><div class="k">Miles Remaining</div><div class="n" id="oilRemainNote">--</div><div class="planner-meta" id="oilRemainLevel">Remaining interval level</div></div>
+              </div>
+            </div>
+            <div class="result oil-card oil-used" id="oilUsedCard"><div class="k">Interval Used</div><div class="v" id="oilUsed">--</div><div class="n" id="oilUsedNote">5,000-mile rule</div><div class="dynamic-oil-bar"><span id="oilUsedBar"></span></div></div>
+            <div class="result oil-card oil-interval" id="oilIntervalCard"><div class="k">Oil Interval</div><div class="v">5,000</div><div class="n" id="oilIntervalNote">Hard-rule miles</div><div class="dynamic-oil-bar"><span id="oilIntervalBar"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel maintenance-planner">
+      <h2>Maintenance Planner</h2>
+      <div class="planner-grid">
+        <div class="planner-card planner-tire" id="plannerRotationCard">
+          <div class="k">Tire Rotation</div>
+          <div class="v" id="planRotationNext">--</div>
+          <div class="n" id="planRotationNote">Auto-computed from the latest tire rotation service.</div>
+          <div class="planner-meta" id="planRotationMeta">Last service: --</div>
+          <div class="bar"><span id="planRotationBar"></span></div>
+        </div>
+        <div class="planner-card planner-filter" id="plannerFilterCard">
+          <div class="k">Air Filters</div>
+          <div class="v" id="planFiltersNext">--</div>
+          <div class="n" id="planFiltersNote">Cabin and engine air filter due mileage are auto-computed from the service log.</div>
+          <div class="planner-meta" id="planFiltersMeta">Cabin: -- · Engine: --</div>
+          <div class="bar"><span id="planFiltersBar"></span></div>
+        </div>
+        <div class="planner-card planner-tires" id="plannerTiresCard">
+          <div class="k">Tires</div>
+          <div class="v" id="planTiresNext">--</div>
+          <div class="n" id="planTiresNote">Replacement range is auto-computed from the latest tire replacement or current mileage baseline.</div>
+          <div class="planner-meta" id="planTiresMeta">Inspect tread and wear every rotation.</div>
+          <div class="bar"><span id="planTiresBar"></span></div>
+        </div>
+        <div class="planner-card planner-brakes" id="plannerBrakesCard">
+          <div class="k">Brakes</div>
+          <div class="v" id="planBrakesNext">--</div>
+          <div class="n" id="planBrakesNote">Brake inspection is auto-computed from the latest brake, tire rotation, or multi-point inspection service.</div>
+          <div class="planner-meta" id="planBrakesMeta">Replacement is condition-based.</div>
+          <div class="bar"><span id="planBrakesBar"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Editable Service Log</h2>
+      <div class="button-row"><button class="btn gold" id="addLog" type="button">Add Log Row</button><button class="btn" id="syncOil" type="button">Sync Latest Oil Log</button></div>
+      <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Date</th><th>Mileage</th><th>Service</th><th>Notes</th><th>Action</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Fuel Management Verification</h2>
+      <div class="fuel-proof-grid">
+        <div class="proof-card"><div class="k">Factory Engine</div><div class="v">L84</div><div class="n">5.3L EcoTec3 V8 from the PDF option list and visible sticker engine field.</div></div>
+        <div class="proof-card"><div class="k">Factory System</div><div class="v">DFM</div><div class="n">Dynamic Fuel Management plus Automatic Stop/Start for the 5.3L EcoTec3 V8.</div></div>
+        <div class="proof-card"><div class="k">Stop/Start Code</div><div class="v">KL9</div><div class="n">The window-sticker option list includes KL9. Treat this separately from DFM.</div></div>
+        <div class="proof-card warn"><div class="k">BOOST Logic</div><div class="v">40 MPH Arm</div><div class="n">BOOST ON is pending until the drive cycle reaches 40 MPH for a few seconds; then V8 locked.</div></div>
+      </div>
+      <div class="rpo-strip" aria-label="Fuel management related RPO codes">
+        <span class="rpo">L84 · 5.3L V8</span>
+        <span class="rpo">KL9 · Auto Stop/Start</span>
+        <span class="rpo">MHS · 10-speed auto</span>
+        <span class="rpo">GU5 · 3.23 rear axle</span>
+        <span class="rpo">G80 · Auto locking rear diff</span>
+        <span class="rpo">Boost arm threshold · 40 MPH</span>
+      </div>
+      <div class="logic-table">
+        <table>
+          <thead><tr><th>Dashboard State</th><th>DFM Button</th><th>BOOST Button</th><th>Visual Result</th><th>Interpretation</th></tr></thead>
+          <tbody>
+            <tr><td>Factory economy behavior</td><td class="logic-on">ON</td><td class="logic-off">OFF</td><td>4/6/8-cylinder simulation</td><td>Factory DFM allowed when load and speed conditions permit.</td></tr>
+            <tr><td>BOOST pending</td><td class="logic-on">May still operate</td><td class="logic-on">ON</td><td>Factory DFM simulation</td><td>Before the truck reaches 40 MPH, the device is shown as pending.</td></tr>
+            <tr><td>BOOST armed</td><td class="logic-off">OFF</td><td class="logic-on">ON</td><td>8/8 cylinders</td><td>After 40 MPH is reached, the truck is modeled as V8 locked for the drive cycle.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Decision:</strong> this truck should be treated as a factory DFM truck. The sticker proves the truck has the 5.3L EcoTec3 V8 and includes the L84/KL9 option data. The Boost manufacturer states the Global B unit cannot disable DFM until 40 MPH is reached, so this dashboard now models BOOST as pending first, then V8 locked after threshold.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive DFM Module</h2>
+      <div class="cockpit">
+        <div class="analog" id="rpmGauge">
+          <div class="needle" id="rpmNeedle"></div>
+          <div class="tick"><span class="t0">0</span><span class="t1">2</span><span class="t2">4</span><span class="t3">6</span><span class="t4">7</span></div>
+          <div class="analog-center"><div><div class="analog-value" id="rpmReadout">0</div><div class="analog-unit">RPM</div></div></div>
+        </div>
+        <div class="center-stack">
+          <div class="center-head"><div class="center-title">Fuel Management</div><div class="pill" id="modePill">READY</div></div>
+          <div class="cyl-grid" id="cylGrid"></div>
+          <div class="mini-grid">
+            <div class="mini"><div class="k">Mode</div><div class="v" id="modeText">--</div></div>
+            <div class="mini"><div class="k">Active</div><div class="v" id="activeText">--</div></div>
+            <div class="mini"><div class="k">Gear</div><div class="v" id="gearText">--</div></div>
+            <div class="mini"><div class="k">MPG Avg</div><div class="v" id="mpgText">--</div></div>
+          </div>
+        </div>
+        <div class="analog" id="mphGauge">
+          <div class="needle" id="mphNeedle"></div>
+          <div class="tick"><span class="t0">0</span><span class="t1">40</span><span class="t2">60</span><span class="t3">80</span><span class="t4">120</span></div>
+          <div class="analog-center"><div><div class="analog-value" id="mphReadout">0</div><div class="analog-unit">MPH</div></div></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="label editable">✎ Speed MPH <input class="input" id="speedInput" type="number" min="0" max="120" step="1" /></label>
+        <div class="label">DFM On/Off <button class="btn" id="dfmToggle" type="button">DFM ON</button></div>
+        <div class="label">BOOST On/Off <button class="btn" id="boostToggle" type="button">BOOST OFF</button></div>
+        <label class="label editable">✎ Gear <select class="select" id="gearSelect"><option value="auto">Auto</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option><option value="6">6th</option><option value="7">7th</option><option value="8">8th</option><option value="9">9th</option><option value="10">10th</option></select></label>
+        <div class="label">Action <div class="button-row"><button class="btn gold big" id="calculateBtn" type="button">Calculate</button><button class="btn" id="resetDrive" type="button">Reset Drive</button></div></div>
+      </div>
+
+      <div class="results">
+        <div class="result"><div class="k">Computed RPM</div><div class="v" id="resRpm">--</div><div class="n" id="rpmNote">Formula-based</div></div>
+        <div class="result"><div class="k">AVG MPG</div><div class="v" id="resAvg">--</div><div class="n">Estimated at entered MPH</div></div>
+        <div class="result"><div class="k">Highest MPG</div><div class="v" id="resHigh">--</div><div class="n">Best-case envelope</div></div>
+        <div class="result"><div class="k">Lowest MPG</div><div class="v" id="resLow">--</div><div class="n">Load/traffic envelope</div></div>
+        <div class="result"><div class="k">Cylinders</div><div class="v" id="resCyl">--</div><div class="n">Visual DFM state</div></div>
+        <div class="result"><div class="k">Boost Status</div><div class="v" id="resBoost">--</div><div class="n" id="boostNote">40 MPH arm threshold</div></div>
+      </div>
+
+      <div class="advanced">
+        <label class="label editable">✎ Rear Axle Ratio <input class="input adv" data-field="axle" type="number" min="2" max="5" step="0.01" /></label>
+        <label class="label editable">✎ Tire Diameter In. <input class="input adv" data-field="tire" type="number" min="25" max="40" step="0.1" /></label>
+        <label class="label editable">✎ Sticker City MPG <input class="input adv" data-field="cityMpg" type="number" min="1" step="0.1" /></label>
+        <label class="label editable">✎ Sticker Hwy MPG <input class="input adv" data-field="hwyMpg" type="number" min="1" step="0.1" /></label>
+        <label class="label editable">✎ BOOST MPG Factor <input class="input adv" data-field="boostFactor" type="number" min="0.3" max="1" step="0.01" /></label>
+        <label class="label editable">✎ Tank Gallons <input class="input adv" data-field="tank" type="number" min="1" step="0.1" /></label>
+        <label class="label editable">✎ Boost Arm MPH <input class="input adv" data-field="boostArmMph" type="number" min="1" max="80" step="1" /></label>
+      </div>
+      <div class="note"><strong>Important:</strong> GM does not publish a live MPH-to-MPG table for your exact truck. RPM is computed from speed, gear ratio, rear axle ratio, and tire diameter. MPG uses your window-sticker EPA baselines, an editable BOOST penalty factor, and the manufacturer-stated 40 MPH activation threshold. Verify against the Silverado cluster and fuel logs.</div>
+    </section>
+
+
+
+
+
+
+  </main>
+  <a id="downloadLink" class="hidden"></a>
+  <footer class="footer">Silverado Control Center - Oil First Public Version</footer>
+</div>
+<script>
+const STORAGE_KEY='silveradoServicePlannerV9';
+const GEAR_RATIOS={1:4.70,2:2.99,3:2.15,4:1.80,5:1.52,6:1.28,7:1.00,8:0.85,9:0.69,10:0.64};
+const sample={dfm:{speed:54,dfmOn:true,boostOn:false,gear:'auto',axle:3.23,tire:33.0,cityMpg:16.0,hwyMpg:21.0,boostFactor:.61,tank:24.0,boostArmMph:40,boostArmed:false,last:null},oil:{model:'2025 Chevrolet Silverado 1500 5.3L V8',currentMileage:12058,actualDate:'2026-04-22',lastMileage:12058,lastDate:'2026-04-22',notes:'Most recent service: oil/filter change, tire rotation, 48-point inspection, fluids topped off, tire pressures set, belts and hoses inspected.'},log:[{id:'log1',date:'2026-04-22',mileage:12058,service:'Oil Change + Tire Rotation + 48-Point Inspection',notes:'8-qt full synthetic oil/filter service. Tire rotation completed. Fluids topped off, tire pressures set, belts and hoses inspected.'}]};
+let data=load();function clone(v){return JSON.parse(JSON.stringify(v))}function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return clone(sample);const p=JSON.parse(raw);if(!p.dfm||!p.oil||!Array.isArray(p.log))return clone(sample);return p}catch{return clone(sample)}}function save(mark=false){data.meta=data.meta||{};data.meta.lastSaved=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(data));updateSaveStatus(mark)}function updateSaveStatus(mark=false){const el=document.getElementById('saveStatus');if(!el)return;const saved=data.meta?.lastSaved;if(!saved){el.textContent='Not saved yet';return}const d=new Date(saved);el.textContent=`${mark?'Saved':'Auto-saved'} · ${d.toLocaleString()}`;}function n(v){const x=Number(String(v??'').replace(/,/g,''));return Number.isFinite(x)?x:0}function fmt(v){return Math.round(Number(v)||0).toLocaleString('en-US')}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}function nid(){return`row-${Date.now()}-${Math.random().toString(16).slice(2)}`}
+function autoGear(mph){if(mph<8)return 1;if(mph<15)return 2;if(mph<22)return 3;if(mph<30)return 4;if(mph<38)return 5;if(mph<47)return 6;if(mph<56)return 7;if(mph<66)return 8;if(mph<78)return 9;return 10}function gear(){return data.dfm.gear==='auto'?autoGear(n(data.dfm.speed)):n(data.dfm.gear)}function rpm(mph,g){return mph*GEAR_RATIOS[g]*n(data.dfm.axle)*336/n(data.dfm.tire)}function baseMpg(mph){const city=n(data.dfm.cityMpg),hwy=n(data.dfm.hwyMpg);if(mph<=0)return 0;if(mph<15)return city*.65;if(mph<35)return city*.82+(mph-15)/(20)*(city-city*.82);if(mph<=55)return city+(mph-35)/20*(hwy-city);if(mph<=65)return hwy-(mph-55)*.05;if(mph<=80)return hwy-.5-(mph-65)*.28;return Math.max(city*.62,hwy-4.7-(mph-80)*.45)}function boostStatus(mph){const arm=n(data.dfm.boostArmMph)||40;if(!data.dfm.boostOn){data.dfm.boostArmed=false;return{active:false,status:'OFF',note:'BOOST off'}}if(mph>=arm)data.dfm.boostArmed=true;if(data.dfm.boostArmed)return{active:true,status:'ARMED',note:`V8 locked after ${arm} MPH`};return{active:false,status:'PENDING',note:`Reach ${arm} MPH for a few seconds`}}function cylCount(mph,rpmVal){const b=boostStatus(mph);if(b.active)return 8;if(!data.dfm.dfmOn&&!data.dfm.boostOn)return 8;if(mph>=35&&mph<=70&&rpmVal<=1900)return 4;if(mph>=45&&mph<=85&&rpmVal<=2250)return 6;return 8}function calculate(){const mph=n(data.dfm.speed),g=gear(),r=rpm(mph,g),b=boostStatus(mph),c=cylCount(mph,r),modeFactor=b.active?n(data.dfm.boostFactor):(c<8?1:.92),avg=baseMpg(mph)*modeFactor,low=avg*.80,high=avg*1.15;data.dfm.last={mph,g,rpm:r,c,avg,low,high,boostStatus:b.status,boostNote:b.note,boostActive:b.active};save();renderDfm()}function setGauge(id,val,max){const pct=Math.max(0,Math.min(1,val/max));const arc=pct*270;const angle=-135+arc;const el=document.getElementById(id);el.style.setProperty('--value',`${arc}deg`);el.style.setProperty('--angle',`${angle}deg`)}function renderCyl(c){let html='';for(let i=1;i<=8;i++)html+=`<div class="cyl ${i<=c?'on':''}">ON ${i}</div>`;document.getElementById('cylGrid').innerHTML=html}function renderDfm(){document.getElementById('speedInput').value=data.dfm.speed;document.getElementById('gearSelect').value=data.dfm.gear;document.querySelectorAll('.adv').forEach(i=>i.value=data.dfm[i.dataset.field]);document.getElementById('dfmToggle').classList.toggle('active',data.dfm.dfmOn);document.getElementById('boostToggle').classList.toggle('active',data.dfm.boostOn);document.getElementById('dfmToggle').textContent=data.dfm.dfmOn?'DFM ON':'DFM OFF';document.getElementById('boostToggle').textContent=data.dfm.boostOn?'BOOST ON':'BOOST OFF';const last=data.dfm.last||{};const mph=last.mph??n(data.dfm.speed),g=last.g??gear(),r=last.rpm??rpm(mph,g),c=last.c??cylCount(mph,r),avg=last.avg??0;setGauge('rpmGauge',r,7000);setGauge('mphGauge',mph,120);document.getElementById('rpmReadout').textContent=fmt(r);document.getElementById('mphReadout').textContent=fmt(mph);const b=last.boostStatus?{status:last.boostStatus,note:last.boostNote,active:last.boostActive}:boostStatus(mph);document.getElementById('modePill').textContent=data.dfm.boostOn?(b.active?'BOOST ARMED / V8 LOCKED':'BOOST PENDING / DFM AVAILABLE'):data.dfm.dfmOn?'DFM ON':'DFM OFF';document.getElementById('modeText').textContent=data.dfm.boostOn?(b.active?'BOOST ARMED':'BOOST PENDING'):data.dfm.dfmOn?'DFM ON':'DFM OFF';document.getElementById('activeText').textContent=`${c}/8`;document.getElementById('gearText').textContent=`${g}`;document.getElementById('mpgText').textContent=avg?avg.toFixed(1):'--';renderCyl(c);document.getElementById('resRpm').textContent=last.rpm?fmt(last.rpm):'--';document.getElementById('rpmNote').textContent=last.g?`Gear ${last.g} · ${GEAR_RATIOS[last.g]} ratio`:'Press Calculate';document.getElementById('resAvg').textContent=last.avg?last.avg.toFixed(1):'--';document.getElementById('resHigh').textContent=last.high?last.high.toFixed(1):'--';document.getElementById('resLow').textContent=last.low?last.low.toFixed(1):'--';document.getElementById('resCyl').textContent=last.c?`${last.c}/8`:'--';const rb=document.getElementById('resBoost');if(rb){const bs=last.boostStatus||boostStatus(mph).status;rb.textContent=bs;rb.className='v '+(bs==='ARMED'?'boost-armed':bs==='PENDING'?'boost-pending':'boost-off');document.getElementById('boostNote').textContent=last.boostNote||boostStatus(mph).note}}
+function serviceText(r){return `${r.service||''} ${r.notes||''}`.toLowerCase()}
+function sortRows(rows){return rows.slice().sort((a,b)=>n(b.mileage)-n(a.mileage)||String(b.date||'').localeCompare(String(a.date||'')))}
+function latestService(patterns){return sortRows(data.log.filter(r=>patterns.some(rx=>rx.test(serviceText(r)))))[0]||null}
+function latestAnyService(){return sortRows(data.log)[0]||null}
+function serviceLabel(row){return row?`${fmt(n(row.mileage))} mi${row.date?' · '+row.date:''}`:'No matching service row'}
+function pctSince(base,current,interval){return Math.max(0,Math.min(100,((current-base)/interval)*100))}
+function setBar(id,pct){const el=document.getElementById(id);if(el)el.style.width=`${Math.max(3,Math.min(100,pct))}%`}
+function setCardStatus(id,remaining){const el=document.getElementById(id);if(!el)return;el.classList.toggle('danger',remaining<=0);el.classList.toggle('warn',remaining>0&&remaining<=1000);el.classList.toggle('good',remaining>1000)}
+function dueText(remaining){return remaining<0?`${fmt(Math.abs(remaining))} miles overdue`:`${fmt(remaining)} miles remaining`}
+function autoSyncOilFromLog(){const latestOil=latestService([/oil\s*change/,/oil\/filter/,/oil filter/,/full synthetic oil/,/synthetic oil/]);if(!latestOil)return;data.oil.lastMileage=n(latestOil.mileage);data.oil.lastDate=latestOil.date||data.oil.lastDate||'';if(latestOil.notes)data.oil.notes=latestOil.notes}
+function renderPlanner(){const current=n(data.oil.currentMileage)||n(latestAnyService()?.mileage);const lastRotation=latestService([/tire rotation/,/rotate tires/,/rotated tires/,/rotation/])||latestAnyService();const rotationBase=n(lastRotation?.mileage),rotationNext=rotationBase+7500,rotationRemaining=rotationNext-current;document.getElementById('planRotationNext').textContent=fmt(rotationNext);document.getElementById('planRotationNote').textContent=`${dueText(rotationRemaining)} · every 7,500 miles`;document.getElementById('planRotationMeta').textContent=`Last detected: ${serviceLabel(lastRotation)}`;setBar('planRotationBar',pctSince(rotationBase,current,7500));setCardStatus('plannerRotationCard',rotationRemaining);
+const lastCabin=latestService([/cabin.*filter/,/filter.*cabin/]);const lastEngineAir=latestService([/engine air/,/air cleaner/,/engine.*filter/,/air filter/]);const cabinBase=lastCabin?n(lastCabin.mileage):0,engineBase=lastEngineAir?n(lastEngineAir.mileage):0,cabinNext=cabinBase+22500,engineNext=engineBase+45000,cabinRemaining=cabinNext-current,engineRemaining=engineNext-current;const nextFilter=Math.min(cabinNext,engineNext),nextFilterRemaining=nextFilter-current;document.getElementById('planFiltersNext').textContent=`${fmt(nextFilter)}`;document.getElementById('planFiltersNote').textContent=`Next due: ${nextFilter===cabinNext?'Cabin filter':'Engine air filter'} · ${dueText(nextFilterRemaining)}`;document.getElementById('planFiltersMeta').textContent=`Cabin ${fmt(cabinNext)} · Engine ${fmt(engineNext)}`;setBar('planFiltersBar',pctSince(nextFilter===cabinNext?cabinBase:engineBase,current,nextFilter===cabinNext?22500:45000));setCardStatus('plannerFilterCard',nextFilterRemaining);
+const lastTires=latestService([/tire replacement/,/new tires/,/tires replaced/,/replaced tires/]);const tireBase=lastTires?n(lastTires.mileage):0,tireLow=tireBase+45000,tireHigh=tireBase+60000,tireRemaining=tireLow-current;document.getElementById('planTiresNext').textContent=`${fmt(tireLow)}-${fmt(tireHigh)}`;document.getElementById('planTiresNote').textContent=`Planning window · ${dueText(tireRemaining)} until lower range`;document.getElementById('planTiresMeta').textContent=lastTires?`Last tire set: ${serviceLabel(lastTires)}`:'No tire replacement logged yet';setBar('planTiresBar',pctSince(tireBase,current,45000));setCardStatus('plannerTiresCard',tireRemaining);
+const lastBrakeCheck=latestService([/brake/,/pads?/,/rotors?/,/multi-point inspection/,/48-point inspection/,/tire rotation/])||lastRotation||latestAnyService();const brakeBase=n(lastBrakeCheck?.mileage),brakeInspectNext=brakeBase+7500,brakeRemaining=brakeInspectNext-current;document.getElementById('planBrakesNext').textContent=fmt(brakeInspectNext);document.getElementById('planBrakesNote').textContent=`Next inspection · ${dueText(brakeRemaining)}. Pad/rotor replacement is condition-based.`;document.getElementById('planBrakesMeta').textContent=`Last detected: ${serviceLabel(lastBrakeCheck)}`;setBar('planBrakesBar',pctSince(brakeBase,current,7500));setCardStatus('plannerBrakesCard',brakeRemaining)}
+function oilStatus(remain){if(remain<=0)return{level:'Overdue',cls:'danger',color:'var(--red)'};if(remain<=1000)return{level:'Red zone',cls:'danger',color:'var(--red)'};if(remain<=2500)return{level:'Orange zone',cls:'warn',color:'var(--amber)'};return{level:'Green zone',cls:'good',color:'var(--green)'}}
+function setDonut(id,pct,color){const el=document.getElementById(id);if(!el)return;const safePct=Math.max(0,Math.min(100,Number(pct)||0));el.style.setProperty('--donut-deg',`${safePct*3.6}deg`);el.style.setProperty('--donut-color',color)}
+function setOilCardClass(el,status){if(!el)return;el.classList.remove('good','warn','danger');el.classList.add(status.cls)}
+function setDynamicOilBar(id,pct,status){const el=document.getElementById(id);if(!el)return;const safePct=Math.max(0,Math.min(100,Number(pct)||0));el.style.width=`${safePct}%`;el.classList.remove('good','warn','danger');el.classList.add(status.cls)}
+function renderOil(){document.querySelectorAll('.oil').forEach(i=>i.value=data.oil[i.dataset.field]??'');const next=n(data.oil.lastMileage)+5000,remain=next-n(data.oil.currentMileage),used=Math.min(100,Math.max(0,((n(data.oil.currentMileage)-n(data.oil.lastMileage))/5000)*100)),remainingPct=Math.min(100,Math.max(0,(remain/5000)*100));const status=oilStatus(remain);document.getElementById('oilNext').textContent=fmt(next);document.getElementById('oilRemain').textContent=fmt(Math.abs(remain));document.getElementById('oilRemainNote').textContent=remain<0?'Miles overdue':'Miles remaining';document.getElementById('oilUsed').textContent=`${Math.round(used)}%`;const nextCard=document.getElementById('oilNextCard'),remainCard=document.getElementById('oilRemainCard'),usedCard=document.getElementById('oilUsedCard'),intervalCard=document.getElementById('oilIntervalCard');setOilCardClass(nextCard,status);setOilCardClass(remainCard,status);setOilCardClass(usedCard,status);setOilCardClass(intervalCard,status);setDonut('oilNextDonut',used,status.color);setDonut('oilRemainDonut',remainingPct,status.color);setDynamicOilBar('oilUsedBar',used,status);setDynamicOilBar('oilIntervalBar',remainingPct,status);const nextLevel=document.getElementById('oilNextLevel'),remainLevel=document.getElementById('oilRemainLevel'),nextNote=document.getElementById('oilNextNote'),usedNote=document.getElementById('oilUsedNote'),intervalNote=document.getElementById('oilIntervalNote');if(nextNote)nextNote.textContent=`Last oil mileage + 5,000 = ${fmt(next)}`;if(nextLevel)nextLevel.textContent=remain<0?`Overdue by ${fmt(Math.abs(remain))} miles`:`${status.level} · ${fmt(remain)} miles left`;if(remainLevel)remainLevel.textContent=`${Math.round(remainingPct)}% of interval remaining`;if(usedNote)usedNote.textContent=`${Math.round(used)}% consumed · ${status.level}`;if(intervalNote)intervalNote.textContent=`${Math.round(remainingPct)}% interval remaining`;renderPlanner()}
+function renderLog(){document.getElementById('logBody').innerHTML=data.log.slice().sort((a,b)=>n(b.mileage)-n(a.mileage)).map(r=>`<tr data-id="${esc(r.id)}"><td><div class="edit-cell"><span class="calendar-icon">📅</span><input class="input log" data-field="date" type="date" value="${esc(r.date)}" /></div></td><td><div class="edit-cell"><span class="edit-icon">✎</span><input class="input log" data-field="mileage" type="number" value="${esc(r.mileage)}" /></div></td><td><div class="edit-cell"><span class="edit-icon">✎</span><input class="input log" data-field="service" value="${esc(r.service)}" /></div></td><td><div class="edit-cell"><span class="edit-icon">✎</span><textarea class="textarea log" data-field="notes">${esc(r.notes)}</textarea></div></td><td><button class="btn" data-delete type="button">Delete</button></td></tr>`).join('')}
+document.getElementById('speedInput').addEventListener('input',e=>{data.dfm.speed=n(e.target.value);save();renderDfm()});document.getElementById('gearSelect').addEventListener('change',e=>{data.dfm.gear=e.target.value;save();renderDfm()});document.getElementById('dfmToggle').addEventListener('click',()=>{data.dfm.dfmOn=!data.dfm.dfmOn;data.dfm.boostOn=!data.dfm.dfmOn;save();renderDfm()});document.getElementById('boostToggle').addEventListener('click',()=>{data.dfm.boostOn=!data.dfm.boostOn;data.dfm.dfmOn=!data.dfm.boostOn;save();renderDfm()});document.querySelectorAll('.adv').forEach(i=>i.addEventListener('input',e=>{data.dfm[e.target.dataset.field]=n(e.target.value);save();renderDfm()}));document.getElementById('calculateBtn').addEventListener('click',calculate);document.getElementById('resetDrive').addEventListener('click',()=>{data.dfm.boostArmed=false;data.dfm.last=null;save();renderDfm()});document.body.addEventListener('input',e=>{if(e.target.classList.contains('oil')){const f=e.target.dataset.field;data.oil[f]=e.target.type==='number'?n(e.target.value):e.target.value;save();renderOil()}if(e.target.classList.contains('log')){const row=data.log.find(x=>x.id===e.target.closest('tr').dataset.id);if(row){row[e.target.dataset.field]=e.target.dataset.field==='mileage'?n(e.target.value):e.target.value;autoSyncOilFromLog();save();renderOil();renderPlanner()}}});document.getElementById('logBody').addEventListener('click',e=>{if(!e.target.hasAttribute('data-delete'))return;const id=e.target.closest('tr').dataset.id;data.log=data.log.filter(x=>x.id!==id);autoSyncOilFromLog();save();renderOil();renderPlanner();renderLog()});document.getElementById('addLog').addEventListener('click',()=>{data.log.push({id:nid(),date:data.oil.actualDate||new Date().toISOString().slice(0,10),mileage:n(data.oil.currentMileage),service:'Oil Change + Tire Rotation',notes:data.oil.notes||''});autoSyncOilFromLog();save();renderOil();renderPlanner();renderLog()});document.getElementById('syncOil').addEventListener('click',()=>{const oil=data.log.filter(r=>String(r.service).toLowerCase().includes('oil')).sort((a,b)=>n(b.mileage)-n(a.mileage))[0];if(!oil){alert('No oil row found.');return}data.oil.lastMileage=n(oil.mileage);data.oil.lastDate=oil.date||'';data.oil.notes=oil.notes||data.oil.notes;autoSyncOilFromLog();save();renderOil();renderPlanner()});document.getElementById('saveData').addEventListener('click',()=>{save(true)});document.getElementById('exportData').addEventListener('click',()=>{save(true);const payload={version:'silveradoServicePlannerV10',exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.getElementById('downloadLink');a.href=url;a.download=`silverado-dashboard-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url)});document.getElementById('importData').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const imported=parsed.data||parsed;if(!imported.dfm||!imported.oil||!Array.isArray(imported.log))throw new Error('Invalid dashboard backup');data=imported;save(true);renderAll()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}};reader.readAsText(file)});function openDatePicker(input){if(!input)return;input.focus();if(typeof input.showPicker==='function'){try{input.showPicker()}catch(e){}}}document.body.addEventListener('click',e=>{const direct=e.target.matches('input[type="date"]')?e.target:null;const label=e.target.closest('.date-field');const icon=e.target.closest('.calendar-icon');if(direct){openDatePicker(direct);return}if(label){openDatePicker(label.querySelector('input[type="date"]'));return}if(icon){openDatePicker(icon.parentElement?.querySelector('input[type="date"]'))}});function renderAll(){renderDfm();renderOil();renderPlanner();renderLog();updateSaveStatus(false)}renderAll();
+</script>
+</body>
+</html>
